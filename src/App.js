@@ -1,8 +1,10 @@
 import "./App.css";
 import React, { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Recipe from "./Recipe";
+import AISystem from "./AISystem";
 
-const App = () => {
+const RecipeApp = () => {
   const APP_ID = "448eb294";
   const APP_KEY = "a116a1fea6dfa7d910ac35539cc147ab";
 
@@ -58,5 +60,14 @@ const App = () => {
     </div>
   );
 };
+
+const App = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route path="/ai-system" element={<AISystem />} />
+      <Route path="/" element={<RecipeApp />} />
+    </Routes>
+  </BrowserRouter>
+);
 
 export default App;
